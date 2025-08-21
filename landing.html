@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dr. Ruslan Masgutov - Натуральные добавки для здоровья</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-brown: #784c32;
+            --brown-dark: #7e5639;
+            --brown-light: #9d6a4c;
+            --brown-lighter: #c89870;
+            --bg-light-blue: #f3f8fc;
+            --bg-cream: #f7f4ef;
+            --bg-cream-light: #fffbf8;
+            --bg-beige: #faf9f6;
+            --text-dark: #262626;
+            --text-gray: #595959;
+            --accent-teal: #11a789;
+            --accent-green: #1abc9c;
+            --green-success: #00b468;
+            --shadow-light: rgba(0,0,0,0.1);
+            --shadow-medium: rgba(0,0,0,0.2);
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+        
+        * {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: #fffbf8;
+            color: #262626;
+            font-weight: 400;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .gradient-brown {
+            background-image: linear-gradient(0.46turn, rgba(126,86,57,1) 0%, rgba(196,158,121,0.81) 100%);
+        }
+        
+        .gradient-brown-light {
+            background-image: linear-gradient(0.462turn, rgba(126,86,57,1) 0%, rgba(196,158,121,0.48) 100%);
+        }
+        
+        .text-shadow {
+            text-shadow: 0px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .product-card {
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(225,229,235,0.7);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(225,229,235,0.7);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-color: #784c32;
+        }
+        
+        .btn-primary {
+            background-color: #784c32;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 5px;
+            font-weight: 500;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 5px rgba(120,76,50,0.3);
+        }
+        
+        .btn-primary:hover {
+            background-color: #9d6a4c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(120,76,50,0.4);
+        }
+        
+        .btn-accent {
+            background-color: #11a789;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(17,167,137,0.3);
+        }
+        
+        .btn-accent:hover {
+            background-color: #0e8a6f;
+            transform: translateY(-2px);
+        }
+        
+        .cart-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #784c32;
+            color: #ffffff;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+        }
+        
+        .cart-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            background-color: #9d6a4c;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #00b468;
+            color: #ffffff;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 0 6px;
+            border: 2px solid #fffbf8;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .search-bar {
+            background: #ffffff;
+            border-radius: 5px;
+            padding: 14px 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e1e5eb;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus-within {
+            box-shadow: 0 4px 20px rgba(17,167,137,0.2);
+            border-color: #11a789;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 5px;
+            background: #f7f4ef;
+            border: 1px solid #e1e5eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            color: #595959;
+        }
+        
+        .quantity-btn:hover {
+            background: #11a789;
+            color: #ffffff;
+            border-color: #11a789;
+            transform: scale(1.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 4px 15px rgba(0,180,104,0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(0,180,104,0.6);
+            }
+            100% {
+                box-shadow: 0 4px 15px rgba(0,180,104,0.4);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden" style="background: #f7f4ef; padding-top: env(safe-area-inset-top, 20px);">
+        <div style="background: linear-gradient(0.462turn, rgba(126,86,57,1) 0%, rgba(196,158,121,0.48) 100%); padding: 60px 0;">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <img src="./images/logo.png" alt="Dr. Ruslan Masgutov" class="w-32 mx-auto mb-6">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-5 text-white text-shadow" style="line-height: 1.2; letter-spacing: -0.5px;">Добро пожаловать в мир здоровья!</h2>
+                    <p class="text-lg mb-10 text-white/90 max-w-2xl mx-auto font-light" style="line-height: 1.7;">Откройте для себя силу природных адаптогенов и грибных добавок</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-5 py-2.5 bg-white/90 text-gray-800 rounded-full text-sm font-medium" style="box-shadow: 0 2px 5px rgba(0,0,0,0.1);">✓ Сертифицированная продукция</span>
+                        <span class="px-5 py-2.5 bg-white/90 text-gray-800 rounded-full text-sm font-medium" style="box-shadow: 0 2px 5px rgba(0,0,0,0.1);">✓ Научный подход</span>
+                        <span class="px-5 py-2.5 bg-white/90 text-gray-800 rounded-full text-sm font-medium" style="box-shadow: 0 2px 5px rgba(0,0,0,0.1);">✓ Натуральные ингредиенты</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative wave -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#fffbf8"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Special Offer Banner -->
+    <section class="container mx-auto px-4 py-8">
+        <div style="background: linear-gradient(135deg, #ebf7f9 0%, #f3f8fc 100%); border-radius: 10px; padding: 25px; box-shadow: 0 3px 15px rgba(17,167,137,0.15); border: 1px solid rgba(17,167,137,0.2);">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div>
+                    <h3 class="text-xl font-semibold mb-2" style="color: #11a789;">🎁 Бесплатный доступ в закрытое сообщество!</h3>
+                    <p class="text-sm" style="color: #595959; line-height: 1.6;">При заказе от 4500₽ получите месяц бесплатного доступа</p>
+                </div>
+                <button class="px-6 py-2.5 rounded-full font-medium text-white transition-all hover:scale-105" style="background: linear-gradient(135deg, #11a789 0%, #1abc9c 100%); box-shadow: 0 3px 10px rgba(17,167,137,0.3);">
+                    Узнать больше →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="container mx-auto px-4 pb-4">
+        <div class="search-bar">
+            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Поиск товаров..." class="flex-1 outline-none text-gray-700">
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="container mx-auto px-4 pb-6 pt-2">
+        <div class="flex gap-2 overflow-x-auto pb-2" style="scrollbar-width: none; -ms-overflow-style: none;">
+            <button class="category-tab px-6 py-3 font-medium whitespace-nowrap transition-all active" data-category="all" style="background: #784c32; color: #ffffff; border-radius: 5px; font-size: 14px; letter-spacing: 0.3px; box-shadow: 0 2px 5px rgba(120,76,50,0.2);">Все товары</button>
+            <button class="category-tab px-6 py-3 font-medium whitespace-nowrap transition-all" data-category="powder" style="background: #ffffff; color: #595959; border: 1px solid #e1e5eb; border-radius: 5px; font-size: 14px; letter-spacing: 0.3px;">Грибные порошки</button>
+            <button class="category-tab px-6 py-3 font-medium whitespace-nowrap transition-all" data-category="capsule" style="background: #ffffff; color: #595959; border: 1px solid #e1e5eb; border-radius: 5px; font-size: 14px; letter-spacing: 0.3px;">Капсулы</button>
+            <button class="category-tab px-6 py-3 font-medium whitespace-nowrap transition-all" data-category="vitamin" style="background: #ffffff; color: #595959; border: 1px solid #e1e5eb; border-radius: 5px; font-size: 14px; letter-spacing: 0.3px;">Витамины</button>
+            <button class="category-tab px-6 py-3 font-medium whitespace-nowrap transition-all" data-category="gift" style="background: #ffffff; color: #595959; border: 1px solid #e1e5eb; border-radius: 5px; font-size: 14px; letter-spacing: 0.3px;">Подарочные карты</button>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="container mx-auto px-4 pb-20">
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- Products will be rendered here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: linear-gradient(0.46turn, rgba(126,86,57,1) 0%, rgba(196,158,121,0.81) 100%); margin-top: 60px; box-shadow: 0 -5px 20px rgba(0,0,0,0.1);">
+        <div class="container mx-auto px-4 py-10">
+            <div class="text-center">
+                <h4 class="font-semibold mb-3 text-xl text-white text-shadow">Dr. Ruslan Masgutov</h4>
+                <p class="text-sm mb-4 text-white/90 font-light">Научный подход к вашему здоровью</p>
+                <div class="border-t border-white/20 mt-6 pt-6">
+                    <p class="text-xs text-white/70">&copy; 2024 Dr. Ruslan Masgutov. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Cart Button -->
+    <div class="cart-button" onclick="openCart()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Корзина</h3>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="cartItems" class="space-y-4 mb-4">
+                <!-- Cart items will be rendered here -->
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold">Итого:</span>
+                    <span class="text-xl font-bold" style="color: var(--primary-brown);" id="cartTotal">0 ₽</span>
+                </div>
+                <div id="cartGiftNotice" class="mb-3 p-2 rounded text-center text-sm font-medium hidden" style="background: #ebf7f9; color: #11a789;">
+                    Добавьте товаров на <span id="remainingAmount"></span> для подарка!
+                </div>
+                <button class="btn-primary w-full" onclick="checkout()">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Telegram WebApp initialization
+        if (window.Telegram && window.Telegram.WebApp) {
+            const tg = window.Telegram.WebApp;
+            tg.ready();
+            tg.expand();
+            
+            // Request fullscreen
+            if (tg.requestFullscreen) {
+                tg.requestFullscreen();
+            }
+            
+            // Set header color to match theme
+            tg.headerColor = '#784c32';
+            tg.backgroundColor = '#fffbf8';
+        }
+        
+        // Product data
+        const products = [
+            // Mushroom Powders
+            {
+                id: 1,
+                name: "Чага порошок",
+                description: "Мощный антиоксидант, поддержка иммунитета",
+                price: 1500,
+                category: "powder",
+                image: "./images/product1.png"
+            },
+            {
+                id: 2,
+                name: "Рейши порошок",
+                description: "Гриб долголетия, адаптоген",
+                price: 2200,
+                category: "powder",
+                image: "./images/product2.png"
+            },
+            {
+                id: 3,
+                name: "Кордицепс порошок",
+                description: "Энергия и выносливость",
+                price: 3500,
+                category: "powder",
+                image: "./images/product3.jpg"
+            },
+            {
+                id: 4,
+                name: "Львиная грива порошок",
+                description: "Поддержка мозга и нервной системы",
+                price: 2800,
+                category: "powder",
+                image: "./images/product4.png"
+            },
+            {
+                id: 5,
+                name: "Ежовик гребенчатый",
+                description: "Улучшение памяти и концентрации",
+                price: 2600,
+                category: "powder",
+                image: "./images/product5.png"
+            },
+            // Capsules
+            {
+                id: 6,
+                name: "Чага капсулы 60шт",
+                description: "Удобная форма приема, стандартизированный экстракт",
+                price: 1800,
+                category: "capsule",
+                image: "./images/product6.png"
+            },
+            {
+                id: 7,
+                name: "Рейши капсулы 60шт",
+                description: "Премиум экстракт, высокая биодоступность",
+                price: 2500,
+                category: "capsule",
+                image: "./images/product6.png"
+            },
+            {
+                id: 8,
+                name: "Кордицепс капсулы 60шт",
+                description: "Спортивная выносливость",
+                price: 3900,
+                category: "capsule",
+                image: "./images/product6.png"
+            },
+            {
+                id: 9,
+                name: "Комплекс 7 грибов",
+                description: "Синергия лучших адаптогенов",
+                price: 4200,
+                category: "capsule",
+                image: "./images/product6.png"
+            },
+            // Vitamins
+            {
+                id: 10,
+                name: "Витамин D3 2000 МЕ",
+                description: "Поддержка иммунитета и костей",
+                price: 1200,
+                category: "vitamin",
+                image: "./images/product10.png"
+            },
+            {
+                id: 11,
+                name: "Омега-3 премиум",
+                description: "Чистый рыбий жир, EPA/DHA",
+                price: 1600,
+                category: "vitamin",
+                image: "./images/product10.png"
+            },
+            {
+                id: 12,
+                name: "Магний B6",
+                description: "Антистресс, поддержка нервной системы",
+                price: 900,
+                category: "vitamin",
+                image: "./images/product10.png"
+            },
+            {
+                id: 13,
+                name: "Комплекс B витаминов",
+                description: "Энергия и метаболизм",
+                price: 1400,
+                category: "vitamin",
+                image: "./images/product10.png"
+            },
+            // Gift Cards
+            {
+                id: 14,
+                name: "Подарочная карта 3000₽",
+                description: "Электронный сертификат",
+                price: 3000,
+                category: "gift",
+                image: "./images/product14.png"
+            },
+            {
+                id: 15,
+                name: "Подарочная карта 5000₽",
+                description: "Электронный сертификат",
+                price: 5000,
+                category: "gift",
+                image: "./images/product14.png"
+            },
+            {
+                id: 16,
+                name: "Подарочная карта 10000₽",
+                description: "Электронный сертификат премиум",
+                price: 10000,
+                category: "gift",
+                image: "./images/product14.png"
+            }
+        ];
+
+        // Cart state
+        let cart = JSON.parse(localStorage.getItem('cart')) || {};
+        let activeCategory = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartBadge();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                renderProducts(query);
+            });
+
+            // Category tabs
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    document.querySelectorAll('.category-tab').forEach(t => {
+                        t.classList.remove('active');
+                        t.style.background = '#ffffff';
+                        t.style.color = '#595959';
+                        t.style.border = '1px solid #e1e5eb';
+                        t.style.boxShadow = 'none';
+                    });
+                    e.target.classList.add('active');
+                    e.target.style.background = '#784c32';
+                    e.target.style.color = '#ffffff';
+                    e.target.style.border = 'none';
+                    e.target.style.boxShadow = '0 2px 5px rgba(120,76,50,0.2)';
+                    activeCategory = e.target.dataset.category;
+                    renderProducts();
+                });
+            });
+        }
+
+        // Render products
+        function renderProducts(searchQuery = '') {
+            const container = document.getElementById('productsGrid');
+            let filteredProducts = products;
+
+            // Filter by category
+            if (activeCategory !== 'all') {
+                filteredProducts = filteredProducts.filter(p => p.category === activeCategory);
+            }
+
+            // Filter by search
+            if (searchQuery) {
+                filteredProducts = filteredProducts.filter(p => 
+                    p.name.toLowerCase().includes(searchQuery) ||
+                    p.description.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            container.innerHTML = filteredProducts.map(product => `
+                <div class="product-card fade-in">
+                    <div class="relative overflow-hidden" style="height: 220px;">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                        ${product.category === 'gift' ? `
+                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full">
+                                <span class="text-xs font-semibold" style="color: var(--accent-teal);">Подарок</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-lg mb-2" style="color: var(--text-dark);">${product.name}</h3>
+                        <p class="text-sm mb-4" style="color: #666;">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold" style="color: var(--primary-brown);">${product.price} ₽</span>
+                            ${cart[product.id] ? `
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="updateQuantity(${product.id}, -1)">−</button>
+                                    <span class="px-3 font-semibold" style="color: var(--text-dark);">${cart[product.id].quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity(${product.id}, 1)">+</button>
+                                </div>
+                            ` : `
+                                <button class="btn-accent" onclick="addToCart(${product.id})">
+                                    <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                    В корзину
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const previousTotal = Object.values(cart).reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (!cart[productId]) {
+                cart[productId] = {
+                    ...product,
+                    quantity: 1
+                };
+            } else {
+                cart[productId].quantity++;
+            }
+            
+            const newTotal = Object.values(cart).reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Check if we just crossed the 4500 threshold
+            if (previousTotal < 4500 && newTotal >= 4500) {
+                showGiftNotification();
+            }
+            
+            saveCart();
+            renderProducts();
+            updateCartBadge();
+            animateCartButton();
+        }
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            if (cart[productId]) {
+                cart[productId].quantity += change;
+                if (cart[productId].quantity <= 0) {
+                    delete cart[productId];
+                }
+                saveCart();
+                renderProducts();
+                updateCartBadge();
+            }
+        }
+
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Update cart badge
+        function updateCartBadge() {
+            const totalItems = Object.values(cart).reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('cartBadge').style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+
+        // Animate cart button
+        function animateCartButton() {
+            const button = document.querySelector('.cart-button');
+            button.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Show gift notification
+        function showGiftNotification() {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #00b468 0%, #11a789 100%);
+                color: white;
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 10px 40px rgba(0,180,104,0.4);
+                z-index: 100000;
+                text-align: center;
+                animation: bounceIn 0.5s ease-out;
+                max-width: 400px;
+            `;
+            
+            notification.innerHTML = `
+                <div class="text-4xl mb-3">🎉</div>
+                <h3 class="text-2xl font-bold mb-2">ПОЗДРАВЛЯЕМ!</h3>
+                <p class="text-lg mb-3">Вы достигли суммы 4500₽!</p>
+                <div class="bg-white/20 backdrop-blur rounded-lg p-3 mb-3">
+                    <p class="font-bold text-xl">🎁 ВАШ ПОДАРОК:</p>
+                    <p class="text-lg">Бесплатный доступ в сообщество</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="px-6 py-2 bg-white text-green-600 rounded-full font-bold hover:scale-105 transition">
+                    Отлично!
+                </button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        // Add bounce animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounceIn {
+                0% {
+                    transform: translate(-50%, -50%) scale(0.3);
+                    opacity: 0;
+                }
+                50% {
+                    transform: translate(-50%, -50%) scale(1.05);
+                }
+                70% {
+                    transform: translate(-50%, -50%) scale(0.9);
+                }
+                100% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Open cart modal
+        function openCart() {
+            renderCartItems();
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        // Close cart modal
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        // Render cart items
+        function renderCartItems() {
+            const container = document.getElementById('cartItems');
+            const items = Object.values(cart);
+            
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500">Корзина пуста</p>';
+                document.getElementById('cartTotal').textContent = '0 ₽';
+                return;
+            }
+
+            // Calculate total first
+            const total = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            let itemsHtml = items.map(item => `
+                <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                    <div class="flex-1">
+                        <h4 class="font-semibold">${item.name}</h4>
+                        <p class="text-sm text-gray-600">${item.price} ₽</p>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateCartItem(${item.id}, -1)">−</button>
+                        <span class="px-2 font-semibold">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateCartItem(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Add gift notification if total >= 4500
+            if (total >= 4500) {
+                itemsHtml += `
+                    <div class="mt-4 p-3 rounded-lg" style="background: linear-gradient(135deg, #ebf7f9 0%, #f3f8fc 100%); border: 1px solid #00b468;">
+                        <div class="flex items-center gap-3">
+                            <div class="text-2xl">🎁</div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium" style="color: #00b468;">Подарок: Бесплатный доступ в сообщество</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = itemsHtml;
+            
+            // Update total display and gift notice
+            const giftNotice = document.getElementById('cartGiftNotice');
+            const remainingSpan = document.getElementById('remainingAmount');
+            
+            if (total >= 4500) {
+                document.getElementById('cartTotal').textContent = `${total} ₽`;
+                giftNotice.classList.add('hidden');
+            } else {
+                document.getElementById('cartTotal').textContent = `${total} ₽`;
+                if (total > 0 && total < 4500) {
+                    const remaining = 4500 - total;
+                    remainingSpan.textContent = `${remaining} ₽`;
+                    giftNotice.classList.remove('hidden');
+                } else {
+                    giftNotice.classList.add('hidden');
+                }
+            }
+        }
+
+        // Update cart item from modal
+        function updateCartItem(productId, change) {
+            updateQuantity(productId, change);
+            renderCartItems();
+        }
+
+        // Checkout
+        function checkout() {
+            const total = Object.values(cart).reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Show special offer if total >= 4500
+            if (total >= 4500) {
+                alert(`🎉 Поздравляем!\n\nВаш заказ: ${total} ₽\n\n🎁 Вы получаете бесплатный доступ в закрытое сообщество Dr. Ruslan Masgutov на месяц!`);
+            } else {
+                const remaining = 4500 - total;
+                alert(`Ваш заказ: ${total} ₽\n\nДобавьте товаров на ${remaining} ₽ и получите бесплатный доступ в закрытое сообщество!`);
+            }
+            
+            // Clear cart
+            cart = {};
+            saveCart();
+            updateCartBadge();
+            closeCart();
+            renderProducts();
+        }
+    </script>
+</body>
+</html>
