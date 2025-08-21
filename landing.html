@@ -23,6 +23,7 @@
             --bg-cream: #f7f4ef;
             --bg-cream-light: #fffbf8;
             --bg-beige: #faf9f6;
+            --year: 2025;
             --text-dark: #262626;
             --text-gray: #595959;
             --accent-teal: #11a789;
@@ -334,7 +335,7 @@
                 <h4 class="font-semibold mb-3 text-xl text-white text-shadow">Dr. Ruslan Masgutov</h4>
                 <p class="text-sm mb-4 text-white/90 font-light">Научный подход к вашему здоровью</p>
                 <div class="border-t border-white/20 mt-6 pt-6">
-                    <p class="text-xs text-white/70">&copy; 2024 Dr. Ruslan Masgutov. Все права защищены.</p>
+                    <p class="text-xs text-white/70">&copy; 2025 Dr. Ruslan Masgutov. Все права защищены.</p>
                 </div>
             </div>
         </div>
@@ -587,7 +588,7 @@
             }
 
             container.innerHTML = filteredProducts.map(product => `
-                <div class="product-card fade-in">
+                <div class="product-card fade-in" data-product-id="${product.id}">
                     <div class="relative overflow-hidden" style="height: 220px;">
                         <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
                         ${product.category === 'gift' ? `
@@ -601,20 +602,22 @@
                         <p class="text-sm mb-4" style="color: #666;">${product.description}</p>
                         <div class="flex justify-between items-center">
                             <span class="text-xl font-bold" style="color: var(--primary-brown);">${product.price} ₽</span>
-                            ${cart[product.id] ? `
-                                <div class="quantity-controls">
-                                    <button class="quantity-btn" onclick="updateQuantity(${product.id}, -1)">−</button>
-                                    <span class="px-3 font-semibold" style="color: var(--text-dark);">${cart[product.id].quantity}</span>
-                                    <button class="quantity-btn" onclick="updateQuantity(${product.id}, 1)">+</button>
-                                </div>
-                            ` : `
-                                <button class="btn-accent" onclick="addToCart(${product.id})">
-                                    <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                                    </svg>
-                                    В корзину
-                                </button>
-                            `}
+                            <div class="product-actions" data-product-id="${product.id}">
+                                ${cart[product.id] ? `
+                                    <div class="quantity-controls">
+                                        <button class="quantity-btn" onclick="updateQuantity(${product.id}, -1)">−</button>
+                                        <span class="px-3 font-semibold" style="color: var(--text-dark);">${cart[product.id].quantity}</span>
+                                        <button class="quantity-btn" onclick="updateQuantity(${product.id}, 1)">+</button>
+                                    </div>
+                                ` : `
+                                    <button class="btn-accent" onclick="addToCart(${product.id})">
+                                        <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                        В корзину
+                                    </button>
+                                `}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -643,7 +646,7 @@
             }
             
             saveCart();
-            renderProducts();
+            updateProductCard(productId);
             updateCartBadge();
             animateCartButton();
         }
@@ -656,11 +659,39 @@
                     delete cart[productId];
                 }
                 saveCart();
-                renderProducts();
+                updateProductCard(productId);
                 updateCartBadge();
             }
         }
 
+        // Update single product card
+        function updateProductCard(productId) {
+            const productActions = document.querySelector(`.product-actions[data-product-id="${productId}"]`);
+            if (!productActions) return;
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            if (cart[productId]) {
+                productActions.innerHTML = `
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity(${productId}, -1)">−</button>
+                        <span class="px-3 font-semibold" style="color: var(--text-dark);">${cart[productId].quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${productId}, 1)">+</button>
+                    </div>
+                `;
+            } else {
+                productActions.innerHTML = `
+                    <button class="btn-accent" onclick="addToCart(${productId})">
+                        <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        В корзину
+                    </button>
+                `;
+            }
+        }
+        
         // Save cart to localStorage
         function saveCart() {
             localStorage.setItem('cart', JSON.stringify(cart));
@@ -845,7 +876,8 @@
             saveCart();
             updateCartBadge();
             closeCart();
-            renderProducts();
+            // Update all product cards after checkout
+            products.forEach(p => updateProductCard(p.id));
         }
     </script>
 </body>
